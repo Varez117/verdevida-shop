@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout Seguro - VerdeVida</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="pago.css" />
+
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.0/dist/JsBarcode.all.min.js"></script>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="header-checkout">
+        <a href="wallet.html" class="btn-volver"
+          ><i class="ri-arrow-left-s-line"></i> Volver</a
+        >
+        <div class="logo-checkout"><i class="ri-leaf-fill"></i> VerdeVida</div>
+        <div class="secure-badge">
+          <i class="ri-lock-fill"></i> Pago 100% Seguro
+        </div>
+      </div>
+
+      <div class="checkout-container">
+        <div class="payment-form">
+          <div class="form-header">
+            <h2>Método de Pago</h2>
+          </div>
+
+          <div class="payment-methods-selector">
+            <label class="method-label active" data-target="method-card">
+              <input type="radio" name="payment_method" value="card" checked />
+              <i class="ri-bank-card-line"></i>
+              <span>Tarjeta</span>
+            </label>
+            <label class="method-label" data-target="method-transfer">
+              <input type="radio" name="payment_method" value="transfer" />
+              <i class="ri-smartphone-line"></i>
+              <span>Transferencia</span>
+            </label>
+            <label class="method-label" data-target="method-cash">
+              <input type="radio" name="payment_method" value="cash" />
+              <i class="ri-store-2-line"></i>
+              <span>Efectivo</span>
+            </label>
+          </div>
+
+          <div id="method-card" class="method-section active">
+            <div
+              id="saved-card-container"
+              class="saved-card-container"
+              style="display: none"
+            >
+              <h2>Bienvenido de nuevo</h2>
+              <p class="subtitle">Paga más rápido con tu tarjeta guardada.</p>
+
+              <div class="saved-card-item">
+                <div class="saved-card-info">
+                  <div class="saved-card-icon" id="saved-card-icon">
+                    <i class="ri-bank-card-line"></i>
+                  </div>
+                  <div>
+                    <h4 id="saved-card-brand">Tarjeta</h4>
+                    <p>
+                      Terminación <strong id="saved-card-last4">****</strong>
+                    </p>
+                  </div>
+                </div>
+                <div class="saved-card-bank" id="saved-card-bankname">
+                  Banco
+                </div>
+              </div>
+
+              <button class="btn-pagar" id="btn-pay-saved">
+                <span id="btn-text-saved"
+                  >Pagar <span id="btn-total-text-saved"></span
+                ></span>
+                <i
+                  class="ri-loader-4-line spinner"
+                  id="btn-spinner-saved"
+                  style="display: none"
+                ></i>
+              </button>
+
+              <button class="btn-outline" id="btn-use-new">
+                <i class="ri-add-line"></i> Usar otra tarjeta
+              </button>
+            </div>
+
+            <div id="new-card-container">
+              <div style="text-align: right; margin-bottom: 15px">
+                <button
+                  type="button"
+                  id="btn-back-to-saved"
+                  style="
+                    display: none;
+                    background: none;
+                    border: none;
+                    color: var(--primary);
+                    font-weight: 600;
+                    font-size: 0.85rem;
+                    cursor: pointer;
+                    transition: 0.2s;
+                    align-items: center;
+                    gap: 4px;
+                  "
+                >
+                  <i class="ri-arrow-left-s-line"></i> Usar mi tarjeta guardada
+                </button>
+              </div>
+
+              <div class="card-3d-wrapper">
+                <div class="card-3d-inner" id="card-3d-inner">
+                  <div class="card-front">
+                    <div class="card-top">
+                      <div class="card-chip"></div>
+                      <div class="card-logo" id="card-logo-3d">
+                        <i class="ri-bank-card-line"></i>
+                      </div>
+                    </div>
+                    <div class="card-number-display" id="display-number">
+                      #### #### #### ####
+                    </div>
+                    <div class="card-bottom">
+                      <div class="card-name-display">
+                        <span>Titular</span>
+                        <div id="display-name">TU NOMBRE</div>
+                      </div>
+                      <div class="card-expiry-display">
+                        <span>Expira</span>
+                        <div id="display-expiry">MM/AA</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="card-back">
+                    <div class="card-magnetic-stripe"></div>
+                    <div class="card-cvv-box">
+                      <span>CVV</span>
+                      <div class="cvv-strip" id="display-cvv">***</div>
+                    </div>
+                    <p class="card-disclaimer">
+                      Esta tarjeta es intransferible y es propiedad del banco
+                      emisor.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div
+                id="bin-info-container"
+                class="bin-info-container"
+                style="display: none"
+              >
+                <i class="ri-bank-fill"></i> Banco:
+                <strong id="bin-bank">...</strong> | Nivel:
+                <strong id="bin-level">...</strong>
+              </div>
+
+              <form id="form-tarjeta">
+                <div class="input-group">
+                  <label for="card-name">Titular de la tarjeta</label>
+                  <input
+                    type="text"
+                    id="card-name"
+                    placeholder="Como aparece en la tarjeta"
+                    autocomplete="cc-name"
+                    required
+                  />
+                </div>
+
+                <div class="input-group relative">
+                  <label for="card-number">Número de tarjeta</label>
+                  <div class="input-wrapper">
+                    <input
+                      type="text"
+                      id="card-number"
+                      placeholder="0000 0000 0000 0000"
+                      maxlength="19"
+                      autocomplete="cc-number"
+                      required
+                    />
+                    <div id="card-brand-icon" class="brand-icon">
+                      <i class="ri-bank-card-line"></i>
+                    </div>
+                  </div>
+                  <small class="error-msg" id="error-numero"
+                    >Revisa el número de tu tarjeta</small
+                  >
+                </div>
+
+                <div class="row">
+                  <div class="input-group">
+                    <label for="card-expiry">Vencimiento</label>
+                    <input
+                      type="text"
+                      id="card-expiry"
+                      placeholder="MM/AA"
+                      maxlength="5"
+                      autocomplete="cc-exp"
+                      required
+                    />
+                    <small class="error-msg" id="error-fecha"
+                      >Fecha inválida</small
+                    >
+                  </div>
+                  <div class="input-group">
+                    <label for="card-cvv">CVV</label>
+                    <input
+                      type="password"
+                      id="card-cvv"
+                      placeholder="123"
+                      maxlength="3"
+                      autocomplete="cc-csc"
+                      required
+                    />
+                    <small class="error-msg" id="error-cvv">CVV inválido</small>
+                  </div>
+                </div>
+
+                <div id="msi-container" class="msi-container">
+                  <label for="msi-selector"
+                    ><i class="ri-calendar-check-line"></i> Opciones de pago
+                    diferido</label
+                  >
+                  <select id="msi-selector" class="msi-select"></select>
+                </div>
+
+                <div class="save-card-container">
+                  <input type="checkbox" id="save-card-check" checked />
+                  <label for="save-card-check"
+                    >Guardar esta tarjeta de forma segura para futuras
+                    compras</label
+                  >
+                </div>
+
+                <div class="trust-seals">
+                  <div class="seal">
+                    <i class="ri-lock-2-line"></i>
+                    <span>Cifrado SSL 256-bit</span>
+                  </div>
+                  <div class="seal">
+                    <i class="ri-shield-check-fill"></i>
+                    <span>Verificado por Norton</span>
+                  </div>
+                </div>
+
+                <button type="submit" class="btn-pagar" id="btn-submit">
+                  <span id="btn-text"
+                    >Pagar <span id="btn-total-text"></span
+                  ></span>
+                  <i
+                    class="ri-loader-4-line spinner"
+                    id="btn-spinner"
+                    style="display: none"
+                  ></i>
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div
+            id="method-transfer"
+            class="method-section"
+            style="display: none"
+          >
+            <div class="info-box" id="transfer-info">
+              <i
+                class="ri-bank-line"
+                style="font-size: 2.5rem; color: var(--primary)"
+              ></i>
+              <h3>Transferencia Bancaria (SPEI)</h3>
+              <p>
+                Al confirmar tu pedido, te generaremos una
+                <strong>CLABE Interbancaria única</strong> para realizar tu
+                transferencia desde la app de tu banco.
+              </p>
+              <ul class="method-steps">
+                <li>
+                  <i class="ri-check-line"></i> Tienes 24 horas para realizar el
+                  pago.
+                </li>
+                <li>
+                  <i class="ri-check-line"></i> El pedido se aprobará
+                  automáticamente al recibir los fondos.
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="btn-pagar" id="btn-submit-transfer">
+              <span id="btn-text-transfer"
+                >Generar CLABE por <span id="btn-total-text-transfer"></span
+              ></span>
+              <i
+                class="ri-loader-4-line spinner"
+                id="btn-spinner-transfer"
+                style="display: none"
+              ></i>
+            </button>
+
+            <div
+              id="transfer-generated"
+              class="generated-data-box"
+              style="display: none"
+            >
+              <h4>¡CLABE Generada!</h4>
+              <p>Transfiere la cantidad exacta desde tu banca móvil:</p>
+              <div class="code-highlight">
+                <span class="label">Banco Receptor:</span>
+                <strong>STP (Sistema de Transferencias y Pagos)</strong>
+                <span class="label">Beneficiario:</span>
+                <strong>VerdeVida SA de CV</strong>
+                <span class="label">Monto Exacto:</span>
+                <strong id="transfer-amount-text" style="color: var(--primary)"
+                  >...</strong
+                >
+                <span class="label">CLABE Interbancaria:</span>
+                <strong class="big-code" id="clabe-text">...</strong>
+              </div>
+              <button
+                type="button"
+                class="btn-outline"
+                onclick="window.location.href = 'rastreo.html'"
+              >
+                Ir a mis pedidos
+              </button>
+            </div>
+          </div>
+
+          <div id="method-cash" class="method-section" style="display: none">
+            <div class="info-box" id="cash-info">
+              <i
+                class="ri-barcode-line"
+                style="font-size: 2.5rem; color: var(--primary)"
+              ></i>
+              <h3>Pago en Efectivo</h3>
+              <p>
+                Selecciona la sucursal donde deseas realizar tu depósito en
+                efectivo.
+              </p>
+
+              <div class="input-group" style="text-align: left">
+                <label for="cash-store-select">Sucursal de pago</label>
+                <select
+                  id="cash-store-select"
+                  class="msi-select"
+                  style="margin-bottom: 10px"
+                >
+                  <option value="OXXO">OXXO</option>
+                  <option value="7-Eleven">7-Eleven</option>
+                  <option value="Bodega Aurrera">Bodega Aurrera</option>
+                  <option value="Soriana">Soriana</option>
+                  <option value="Chedraui">Chedraui</option>
+                  <option value="Walmart">Walmart</option>
+                  <option value="Farmacias del Ahorro">
+                    Farmacias del Ahorro
+                  </option>
+                </select>
+              </div>
+
+              <ul class="method-steps">
+                <li>
+                  <i class="ri-check-line"></i> Tienes 48 horas para pagar en
+                  caja.
+                </li>
+                <li>
+                  <i class="ri-error-warning-line"></i> La tienda podría cobrar
+                  una comisión (aprox $12 a $15 MXN).
+                </li>
+              </ul>
+            </div>
+
+            <button type="button" class="btn-pagar" id="btn-submit-cash">
+              <span id="btn-text-cash"
+                >Generar Ficha por <span id="btn-total-text-cash"></span
+              ></span>
+              <i
+                class="ri-loader-4-line spinner"
+                id="btn-spinner-cash"
+                style="display: none"
+              ></i>
+            </button>
+
+            <div
+              id="cash-generated"
+              class="generated-data-box"
+              style="display: none"
+            >
+              <h4>¡Ficha de Pago Generada!</h4>
+              <p>
+                Dicta los números o muestra este código al cajero en
+                <strong id="generated-store-name" style="color: var(--primary)"
+                  >...</strong
+                >:
+              </p>
+
+              <div class="code-highlight text-center" style="background: white">
+                <svg id="real-barcode"></svg>
+
+                <span class="label">Monto exacto a pagar:</span>
+                <strong
+                  id="cash-amount-text"
+                  style="color: var(--primary); font-size: 1.4rem"
+                  >...</strong
+                >
+              </div>
+
+              <button
+                type="button"
+                class="btn-outline"
+                onclick="window.location.href = 'rastreo.html'"
+              >
+                Ir a mis pedidos
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="order-summary">
+          <h3>Resumen de compra</h3>
+          <div id="resumen-lista" class="resumen-lista"></div>
+
+          <div class="resumen-totales">
+            <div class="fila">
+              <span>Subtotal</span> <strong id="pago-subtotal">...</strong>
+            </div>
+            <div class="fila">
+              <span>Envío</span> <strong id="pago-envio">...</strong>
+            </div>
+            <div
+              class="fila descuento"
+              id="fila-descuento"
+              style="display: none"
+            >
+              <span>Descuento VerdePoints</span>
+              <strong id="pago-descuento">...</strong>
+            </div>
+            <div class="fila total">
+              <span>Total</span>
+              <strong id="pago-total">...</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast-pago" class="toast-pago"></div>
+
+    <script src="pago.js"></script>
+  </body>
+</html>

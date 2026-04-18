@@ -1,0 +1,74 @@
+Listado de rutas de carpetas
+El número de serie del volumen es 5AA7-AC05
+C:.
+│   estructura.txt
+│   guia.py
+│   index.html
+│   sender.py
+│   
+├───css
+│       styles.css
+│       
+├───img
+│       about.png
+│       card1.png
+│       card2.png
+│       card3.png
+│       card4.png
+│       favicon.png
+│       home.png
+│       item (1).png
+│       item (2).png
+│       itemo (1).png
+│       itemo (2).png
+│       product1.png
+│       product2.png
+│       product3.png
+│       product4.png
+│       product5.png
+│       product6.png
+│       
+├───js
+│       main.js
+│       
+└───wallet
+    │   app.js
+    │   estilo.css
+    │   pago.css
+    │   pago.html
+    │   pago.js
+    │   productos.json
+    │   rastreo.html
+    │   wallet.html
+    │   
+    └───img
+            home.png
+            product (1) (10).png
+            product (1) (11).png
+            product (1) (12).png
+            product (1) (13).png
+            product (1) (14).png
+            product (1) (15).png
+            product (1) (16).png
+            product (1) (17).png
+            product (1) (18).png
+            product (1) (19).png
+            product (1) (2).png
+            product (1) (20).png
+            product (1) (21).png
+            product (1) (22).png
+            product (1) (23).png
+            product (1) (24).png
+            product (1) (25).png
+            product (1) (26).png
+            product (1) (27).png
+            product (1) (28).png
+            product (1) (3).png
+            product (1) (4).png
+            product (1) (5).png
+            product (1) (6).png
+            product (1) (7).png
+            product (1) (8).png
+            product (1) (9).png
+            product (1).png
+            

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+    <html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+
+        <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+
+        <link rel="stylesheet" href="css/styles.css">
+
+        <title>VerdeVida - Cuidado Personal</title>
+    </head>
+    <body>
+        <header class="header" id="header">
+            <nav class="nav container">
+                <a href="#" class="nav__logo">
+                    <i class="ri-leaf-line nav__logo-icon"></i>VerdeVida 
+                </a>
+
+                <div class="nav__menu" id="nav-menu">
+                    <ul class="nav__list">
+                        <li class="nav__item">
+                            <a href="#home" class="nav__link active-link">Inicio</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#about" class="nav__link">Nosotros</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#products" class="nav__link">Productos</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="wallet/wallet.html" class="nav__link">Tienda</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#faqs" class="nav__link">Preguntas</a>
+                        </li>
+                        <li class="nav__item">
+                            <a href="#contact" class="nav__link">Contáctanos</a>
+                        </li>
+                    </ul>
+
+                    <div class="nav__close" id="nav-close">
+                        <i class="ri-close-line"></i>
+                    </div>
+                </div>
+
+                <div class="nav__btns">
+                    <i class="ri-moon-line change-theme" id="theme-button"></i>
+
+                    <div class="nav__toggle" id="nav-toggle">
+                        <i class="ri-menu-line"></i>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="home" id="home">
+                <div class="home__container container grid">
+                    <img src="img/home.png" alt="Productos de cuidado personal" class="home__img">
+
+                    <div class="home__data">
+                        <h1 class="home__title">
+                            Tu piel merece <br> lo mejor de la naturaleza.
+                        </h1>
+                        <p class="home__description">
+                            El cuidado personal comienza con ingredientes puros y conscientes. <br><br>
+                            Sumérgete en nuestra línea de cosmética natural, diseñada para nutrir tu cuerpo y respetar el medio ambiente. Productos libres de químicos agresivos, creados con amor para resaltar tu belleza auténtica.
+                        </p>
+                        <a href="#about" class="button button--flex">
+                            Explorar <i class="ri-arrow-right-down-line button__icon"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="home__social">
+                        <span class="home__social-follow">Síguenos</span>
+
+                        <div class="home__social-links">
+                            <a href="https://www.facebook.com/share/1AizpsMg5K/?mibextid=wwXIfr" target="_blank" class="home__social-link">
+                                <i class="ri-facebook-fill"></i>
+                            </a>
+                            <a href="https://www.instagram.com/verde.vidaoficial?igsh=cDhvNTZzeTVsMjFr" target="_blank" class="home__social-link">
+                                <i class="ri-instagram-line"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+
+            <section class="about section container" id="about">
+                <div class="about__container grid">
+                    <img src="img/about.png" alt="Sobre Nosotros" class="about__img">
+
+                    <div class="about__data">
+                        <h2 class="section__title about__title">
+                           Quiénes somos y <br> por qué elegirnos.
+                        </h2>
+
+                        <p class="about__description">
+                            Contamos con más de 20+ reseñas positivas. Nuestros clientes confían en la calidad de nuestros jabones, cremas y aceites esenciales.
+                        </p>
+
+                        <div class="about__details">
+                            <p class="about__details-description">
+                                <i class="ri-checkbox-fill about__details-icon"></i>
+                                Ingredientes 100% naturales y orgánicos.
+                            </p>
+                            <p class="about__details-description">
+                                <i class="ri-checkbox-fill about__details-icon"></i>
+                                Productos libres de crueldad animal (Cruelty-free).
+                            </p>
+                            <p class="about__details-description">
+                                <i class="ri-checkbox-fill about__details-icon"></i>
+                                Envases ecológicos y sostenibles.
+                            </p>
+                            <p class="about__details-description">
+                                <i class="ri-checkbox-fill about__details-icon"></i>
+                                Asesoría gratuita para tu tipo de piel.
+                            </p>
+                            <p class="about__details-description">
+                                <i class="ri-checkbox-fill about__details-icon"></i>
+                                Dermatológicamente probados para tu seguridad.
+                            </p>
+                            <p class="about__details-description">
+                                <i class="ri-checkbox-fill about__details-icon"></i>
+                                ¡Variedad de kits de regalo y spa en casa!
+                            </p>
+                        </div>
+                        <a href="wallet/index.html" class="button--link button--flex">
+                            Comprar ahora <i class="ri-arrow-right-down-line button__icon"></i>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <section class="steps section container">
+                <div class="steps__bg">
+                    <h2 class="section__title-center steps__title">
+                        Pasos para iniciar tu <br> rutina de cuidado personal
+                    </h2>
+
+                    <div class="steps__container grid">
+                        <div class="steps__card">
+                            <div class="steps__card-number">01</div>
+                            <h3 class="steps__card-title">Selecciona tu producto</h3>
+                            <p class="steps__card-description">
+                                Elige entre nuestra variedad de jabones, cremas y aceites según tu tipo de piel.
+                            </p>
+                        </div>
+
+                        <div class="steps__card">
+                            <div class="steps__card-number">02</div>
+                            <h3 class="steps__card-title">Realiza un pedido</h3>
+                            <p class="steps__card-description">
+                                Una vez confirmada tu selección, preparamos tu paquete con el máximo cuidado e higiene.
+                            </p>
+                        </div>
+
+                        <div class="steps__card">
+                            <div class="steps__card-number">03</div>
+                            <h3 class="steps__card-title">Recibe bienestar</h3>
+                            <p class="steps__card-description">
+                                Recibe tus productos directamente en tu puerta, listos para usar.
+                            </p>
+                        </div>
+                        <div class="steps__card">
+                            <div class="steps__card-number">04</div>
+                            <h3 class="steps__card-title">¡Disfruta los resultados!</h3>
+                            <p class="steps__card-description">
+                                Siente la diferencia de usar productos naturales en tu piel y cabello.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="product section container" id="products">
+                <h2 class="section__title-center">
+                    Estos son algunos de nuestros <br> productos destacados
+                </h2>
+
+                <p class="product__description">
+                    Aquí tienes una selección de nuestros favoritos. Todos elaborados artesanalmente para garantizar la máxima calidad y frescura.
+                </p>
+
+                <div class="product__container grid">
+                    <article class="product__card">
+                        <div class="product__circle"></div>
+
+                        <img src="img/product1.png" alt="Jabón" class="product__img">
+
+                        <h3 class="product__title">Jabón de Lavanda</h3>
+                        <span class="product__price">$19.99</span>
+
+                        <a href="wallet/index.html"><button class="button--flex product__button">
+                            <i class="ri-shopping-bag-line"></i>
+                        </button>
+                        </a>
+                    </article>
+
+                    <article class="product__card">
+                        <div class="product__circle"></div>
+
+                        <img src="img/product2.png" alt="Crema" class="product__img">
+
+                        <h3 class="product__title">Crema Facial Hidratante</h3>
+                        <span class="product__price">$11.99</span>
+
+                        <a href="wallet/index.html"><button class="button--flex product__button">
+                            <i class="ri-shopping-bag-line"></i>
+                        </button>
+                        </a>
+                    </article>
+
+                    <article class="product__card">
+                        <div class="product__circle"></div>
+
+                        <img src="img/product3.png" alt="Aceite" class="product__img">
+
+                        <h3 class="product__title">Aceite de Romero</h3>
+                        <span class="product__price">$7.99</span>
+
+                        <a href="wallet/index.html"><button class="button--flex product__button">
+                            <i class="ri-shopping-bag-line"></i>
+                        </button>
+                        </a>
+                    </article>
+
+                    <article class="product__card">
+                        <div class="product__circle"></div>
+
+                        <img src="img/product4.png" alt="Shampoo" class="product__img">
+
+                        <h3 class="product__title">Shampoo Sólido</h3>
+                        <span class="product__price">$5.99</span>
+
+                        <a href="wallet/index.html"><button class="button--flex product__button">
+                            <i class="ri-shopping-bag-line"></i>
+                        </button>
+                        </a>
+                    </article>
+
+                    <article class="product__card">
+                        <div class="product__circle"></div>
+
+                        <img src="img/product5.png" alt="Bálsamo" class="product__img">
+
+                        <h3 class="product__title">Bálsamo Labial</h3>
+                        <span class="product__price">$10.99</span>
+
+                        <a href="wallet/index.html"><button class="button--flex product__button">
+                            <i class="ri-shopping-bag-line"></i>
+                        </button>
+                        </a>
+                    </article>
+
+                    <article class="product__card">
+                        <div class="product__circle"></div>
+
+                        <img src="img/product6.png" alt="Exfoliante" class="product__img">
+
+                        <h3 class="product__title">Exfoliante de Café</h3>
+                        <span class="product__price">$8.99</span>
+
+                        <a href="wallet/index.html"><button class="button--flex product__button">
+                            <i class="ri-shopping-bag-line"></i>
+                        </button>
+                        </a>
+                    </article>
+                    
+                </div>
+            </section>
+
+            <section class="questions section" id="faqs">
+                <h2 class="section__title-center questions__title container">
+                    Algunas preguntas <br> frecuentes
+                </h2>
+
+                <div class="questions__container container grid">
+                    <div class="questions__group">
+                        <div class="questions__item">
+                            <header class="questions__header">
+                                <i class="ri-add-line questions__icon"></i>
+                                <h3 class="questions__item-title">
+                                    ¿Son aptos para piel sensible?
+                                </h3>
+                            </header>
+
+                            <div class="questions__content">
+                                <p class="questions__description">
+                                    Sí, formulamos nuestros productos con ingredientes suaves y naturales. Sin embargo, siempre recomendamos revisar la lista de ingredientes y hacer una prueba en una pequeña zona de la piel antes de usar el producto completamente.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="questions__item">
+                            <header class="questions__header">
+                                <i class="ri-add-line questions__icon"></i>
+                                <h3 class="questions__item-title">
+                                   ¿Tienen fecha de caducidad?
+                                </h3>
+                            </header>
+                                
+                            <div class="questions__content">
+                                <p class="questions__description">
+                                    Al ser productos naturales sin conservantes sintéticos fuertes, tienen una vida útil de aproximadamente 6 a 12 meses. Recomendamos mantenerlos en un lugar fresco y seco para preservar sus propiedades.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="questions__item">
+                            <header class="questions__header">
+                                <i class="ri-add-line questions__icon"></i>
+                                <h3 class="questions__item-title">
+                                    ¿Son productos veganos?
+                                </h3>
+                            </header>
+
+                            <div class="questions__content">
+                                <p class="questions__description">
+                                    La gran mayoría de nuestros productos son 100% veganos. En el caso de algunos bálsamos que contengan cera de abejas, esto estará claramente especificado en la etiqueta del producto.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="questions__group">
+                        <div class="questions__item">
+                            <header class="questions__header">
+                                <i class="ri-add-line questions__icon"></i>
+                                <h3 class="questions__item-title">
+                                    ¿Cómo elijo el producto ideal?
+                                </h3>
+                            </header>
+
+                            <div class="questions__content">
+                                <p class="questions__description">
+                                    Para elegir el producto correcto, considera si tu piel es seca, grasa o mixta. En la descripción de cada producto indicamos para qué tipo de piel es más beneficioso. Si tienes dudas, contáctanos y te asesoraremos.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="questions__item">
+                            <header class="questions__header">
+                                <i class="ri-add-line questions__icon"></i>
+                                <h3 class="questions__item-title">
+                                    ¿Cómo almacenar mis jabones?
+                                </h3>
+                            </header>
+
+                            <div class="questions__content">
+                                <p class="questions__description">
+                                    Para que tus jabones sólidos duren más tiempo, es vital dejarlos secar bien entre usos. Utiliza una jabonera con drenaje para evitar que se acumule agua y el jabón se deshaga.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="questions__item">
+                            <header class="questions__header">
+                                <i class="ri-add-line questions__icon"></i>
+                                <h3 class="questions__item-title">
+                                    ¿Las fragancias son naturales?
+                                </h3>
+                            </header>
+
+                            <div class="questions__content">
+                                <p class="questions__description">
+                                    Absolutamente. No utilizamos perfumes sintéticos. Todos nuestros aromas provienen exclusivamente de aceites esenciales puros y extractos de plantas y flores.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="contact section container" id="contact">                
+                <div class="contact__container grid">
+                    <div class="contact__box">
+                        <h2 class="section__title">
+                           Contáctanos hoy<br>mediante cualquier<br> información proporcionada
+                        </h2>
+
+                        <div class="contact__data">
+                            <div class="contact__information">
+                                <h3 class="contact__subtitle">Llámanos para soporte</h3>
+                                <span class="contact__description nocopy">
+                                    <i class="ri-phone-line contact__icon"></i>
+                                    +52 241 407 3434
+                                </span>
+                            </div>
+
+                            <div class="contact__information">
+                                <h3 class="contact__subtitle">Escríbenos un correo</h3>
+                                <span class="contact__description nocopy">
+                                    <i class="ri-mail-line contact__icon"></i>
+                                    verdevidashop1@gmail.com
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form action="https://formsubmit.co/noovaromui@gmail.com" method="POST" />
+                        <div class="contact__inputs">
+                            <div class="contact__content">
+                                <input type="email" placeholder=" " class="contact__input">
+                                <label for="" class="contact__label">Email</label>
+                            </div>
+
+                            <div class="contact__content">
+                                <input type="text" placeholder=" " class="contact__input">
+                                <label for="" class="contact__label">Asunto</label>
+                            </div>
+
+                            <div class="contact__content contact__area">
+                                <textarea name="message" placeholder=" " class="contact__input"></textarea>                              
+                                <label for="" class="contact__label">Mensaje</label>
+                            </div>
+                        </div>
+
+                        <button class="button button--flex">
+                            Enviar Mensaje
+                            <i class="ri-arrow-right-up-line button__icon"></i>
+                        </button>
+                    </form>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer section">
+            <div class="footer__container container grid">
+                <div divclass="footer__content">
+                    <a href="#" class="footer__logo">
+                        <i class="ri-leaf-line footer__logo-icon"></i> Noova
+                    </a>
+                    <h3 class="footer__title">
+                    Suscríbete a nuestro canal <br> para recibir novedades
+                    </h3>
+                        <div class="footer__subscribe">
+                            <a href="https://chat.whatsapp.com/JwvKRMuzJokHjRexiwhoQW?mode=r_c" class="button button--flex footer__button">
+                                Suscribir
+                                <i class="ri-arrow-right-up-line button__icon"></i>
+                            </a>
+                        </div>
+                    </div>
+                
+
+                <div class="footer__content">
+                    <h3 class="footer__title">¿Dónde localizarnos?</h3>
+
+                    <ul class="footer__data">
+                        <li class="footer__information">Tlaxcala, México</li>
+                        <li class="footer__information">Apizaco, Tlaxcala, México - 90300</li>
+</ul>
+                </div>
+
+                <div class="footer__content">
+                    <h3 class="footer__title">Contáctanos</h3>
+
+                    <ul class="footer__data">
+                        <li class="footer__information">+52 241 407 3434</li>
+                        
+                        <div class="footer__social">
+                            <a href="https://www.facebook.com/share/1AizpsMg5K/?mibextid=wwXIfr" class="footer__social-link">
+                                <i class="ri-facebook-fill"></i>
+                            </a>
+                            <a href="https://www.instagram.com/verde.vidaoficial?igsh=cDhvNTZzeTVsMjFr" class="footer__social-link">
+                                <i class="ri-instagram-line"></i>
+                            </a>
+                            </a>
+                        </div>
+                    </ul>
+                </div>
+
+                <div class="footer__content">
+                    <h3 class="footer__title">
+                        Aceptamos todas las tarjetas de crédito
+                    </h3>
+
+                    <div class="footer__cards">
+                        <img src="img/card1.png" alt="" class="footer__card">
+                        <img src="img/card2.png" alt="" class="footer__card">
+                        <img src="img/card3.png" alt="" class="footer__card">
+                        <img src="img/card4.png" alt="" class="footer__card">
+                    </div>
+                </div>
+            </div>
+        </div>
+            <p class="footer__copy">&#169; Varez - Derechos reservados</p>
+        </footer>
+        
+        <script>
+            
+            const images = ["img/item (1).png", "img/itemo (1).png","img/itemo (2).png", "img/item (2).png","img/home.png"]; // Agrega las rutas de tus imágenes
+            let currentIndex = 0;
+            const imgElement = document.querySelector('.home__img');
+
+            function changeImage() {
+                currentIndex = (currentIndex + 1) % images.length;
+                imgElement.src = images[currentIndex];
+            }
+
+            setInterval(changeImage, 3000); // Cambia cada 3 segundos
+
+        </script>
+        <script src="js/main.js"></script>
+        <script src="//code.tidio.co/zodmx7lmzykreez9l8rnsu7l6i6jdgrt.js" async></script>
+    </body>
+</html>

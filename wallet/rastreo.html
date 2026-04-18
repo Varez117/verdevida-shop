@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rastreo de Envío - VerdeVida</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="estilo.css" />
+
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+
+    <style>
+      /* UX Mejorado para Rastreo */
+      .top-dashboard {
+        display: flex;
+        gap: 20px;
+        margin-bottom: 25px;
+        align-items: stretch;
+      }
+
+      .map-container {
+        position: relative;
+        flex: 0 0 30%;
+        min-height: 250px;
+        border-radius: 12px;
+        overflow: hidden;
+        background-color: #e9ecef;
+        border: 2px solid #eee;
+        z-index: 1; /* Para que no tape modales */
+      }
+
+      .rastreo-hero {
+        flex: 1;
+        background: var(--first-color-lighten);
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        transition: 0.4s;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+      }
+
+      @media screen and (max-width: 768px) {
+        .top-dashboard {
+          flex-direction: column;
+        }
+        .map-container {
+          width: 100%;
+          height: 250px;
+          flex: none;
+        }
+      }
+
+      .estado-badge {
+        display: inline-block;
+        padding: 8px 20px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: #fff;
+        background-color: var(--first-color);
+        margin-bottom: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Tarjeta de Repartidor */
+      .driver-card {
+        display: none;
+        background: #fff;
+        border: 1px solid #e1e1e1;
+        border-radius: 12px;
+        padding: 15px;
+        margin-bottom: 25px;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        animation: slideUp 0.5s ease forwards;
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .driver-avatar {
+        width: 60px;
+        height: 60px;
+        background-color: var(--first-color-lighten);
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2rem;
+        color: var(--first-color);
+      }
+      .driver-info h4 {
+        margin-bottom: 2px;
+        color: var(--title-color);
+      }
+      .driver-info p {
+        font-size: 0.85rem;
+        color: var(--text-color);
+        margin: 0;
+      }
+      .driver-contact {
+        margin-left: auto;
+        background: #25d366;
+        color: #fff;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 1.2rem;
+        text-decoration: none;
+        box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+      }
+      .fila-factura {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        margin-bottom: 8px;
+        color: var(--text-color);
+      }
+      .total-factura {
+        display: flex;
+        justify-content: space-between;
+        font-weight: bold;
+        font-size: 1.2rem;
+        border-top: 1px solid #eee;
+        padding-top: 10px;
+        color: var(--first-color);
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header" id="header">
+      <nav class="nav container">
+        <a href="wallet.html" class="nav__logo"
+          ><i class="ri-leaf-line nav__logo-icon"></i> VerdeVida</a
+        >
+        <div class="nav__btns">
+          <a
+            href="wallet.html"
+            style="color: var(--title-color); font-weight: 500"
+            ><i class="ri-arrow-go-back-line"></i> Volver a la Tienda</a
+          >
+        </div>
+      </nav>
+    </header>
+
+    <main class="main rastreo-section">
+      <div class="rastreo-container">
+        <div class="top-dashboard">
+          <div class="map-container" id="real-map"></div>
+
+          <div class="rastreo-hero" id="hero-banner">
+            <div class="estado-badge" id="hero-status">Procesando...</div>
+            <h2 style="font-size: 1.2rem; margin-bottom: 5px">
+              Orden
+              <span
+                id="tracking-id"
+                style="font-family: monospace; color: var(--first-color)"
+                >...</span
+              >
+            </h2>
+            <p style="font-size: 0.9rem; color: var(--text-color)">
+              Llegada estimada:
+              <strong style="color: var(--title-color)" id="estimated-date"
+                >...</strong
+              >
+            </p>
+          </div>
+        </div>
+
+        <div class="driver-card" id="driver-card">
+          <div class="driver-avatar"><i class="ri-user-smile-fill"></i></div>
+          <div class="driver-info">
+            <h4>Carlos M.</h4>
+            <p>
+              <i class="ri-star-fill" style="color: #f1c40f"></i> 4.9 (120
+              entregas)
+            </p>
+            <p style="font-size: 0.75rem">
+              <i class="ri-ebike-2-line"></i> Bicicleta Verde
+            </p>
+          </div>
+          <a href="#" class="driver-contact"
+            ><i class="ri-whatsapp-line"></i
+          ></a>
+        </div>
+
+        <div class="stepper-wrapper">
+          <div class="stepper-progress" id="progress-bar"></div>
+          <div class="stepper-item active" id="step-1">
+            <div class="step-counter"><i class="ri-file-list-3-line"></i></div>
+            <div class="step-name">Confirmado</div>
+          </div>
+          <div class="stepper-item" id="step-2">
+            <div class="step-counter"><i class="ri-edit-box-line"></i></div>
+            <div class="step-name">Preparación</div>
+          </div>
+          <div class="stepper-item" id="step-3">
+            <div class="step-counter"><i class="ri-map-pin-user-line"></i></div>
+            <div class="step-name">En Camino</div>
+          </div>
+          <div class="stepper-item" id="step-4">
+            <div class="step-counter"><i class="ri-home-smile-line"></i></div>
+            <div class="step-name">Entregado</div>
+          </div>
+        </div>
+
+        <div class="tracking-grid">
+          <div>
+            <h3 style="margin-bottom: 20px">Historial de Eventos</h3>
+            <div class="history-feed" id="history-feed"></div>
+          </div>
+
+          <div>
+            <div
+              id="badge-puntos"
+              style="
+                background: linear-gradient(to right, #2ecc71, #27ae60);
+                color: white;
+                padding: 15px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+                display: flex;
+                align-items: center;
+                gap: 15px;
+              "
+            >
+              <i class="ri-medal-fill" style="font-size: 2rem"></i>
+              <div>
+                <div style="font-weight: bold; font-size: 1rem">
+                  ¡Felicidades, <span id="span-cliente"></span>!
+                </div>
+                <div style="font-size: 0.85rem">
+                  Has ganado
+                  <strong id="puntos-ganados-orden">0</strong> VerdePoints.
+                </div>
+              </div>
+            </div>
+
+            <div
+              style="
+                background: var(--container-color);
+                border: 1px solid #eee;
+                padding: 20px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+              "
+            >
+              <h4 style="margin-bottom: 15px; color: var(--first-color)">
+                Tu Paquete
+              </h4>
+              <ul
+                id="lista-productos-resumen"
+                style="list-style: none; font-size: 0.9rem"
+              ></ul>
+            </div>
+
+            <div
+              style="
+                background: #fff;
+                border: 1px solid #eee;
+                padding: 20px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+              "
+            >
+              <h4 style="margin-bottom: 15px">Pago</h4>
+              <div class="fila-factura">
+                <span>Subtotal:</span><span id="pay-subtotal">...</span>
+              </div>
+              <div class="fila-factura">
+                <span>Envío:</span><span id="pay-envio">...</span>
+              </div>
+              <div class="fila-factura" style="color: #888; font-size: 0.8rem">
+                <span>IVA:</span><span id="pay-iva">...</span>
+              </div>
+              <div
+                id="fila-puntos-usados"
+                class="fila-factura"
+                style="display: none; color: #e74c3c"
+              >
+                <span>Descuento:</span><span id="pay-points-discount">...</span>
+              </div>
+              <div class="total-factura">
+                <span>Total:</span><span id="pay-total">...</span>
+              </div>
+            </div>
+
+            <div
+              id="post-delivery-actions"
+              style="display: none; margin-top: 30px"
+            >
+              <div class="rating-card">
+                <h3>¿Qué te pareció tu pedido?</h3>
+                <p>Califica tu experiencia para ganar 5 VerdePoints extra.</p>
+                <div class="stars-container" id="stars-selector">
+                  <i class="ri-star-line star-btn" data-value="1"></i>
+                  <i class="ri-star-line star-btn" data-value="2"></i>
+                  <i class="ri-star-line star-btn" data-value="3"></i>
+                  <i class="ri-star-line star-btn" data-value="4"></i>
+                  <i class="ri-star-line star-btn" data-value="5"></i>
+                </div>
+              </div>
+              <div
+                style="
+                  display: flex;
+                  flex-direction: column;
+                  gap: 12px;
+                  margin-top: 15px;
+                "
+              >
+                <a
+                  id="btn-devolucion-wa"
+                  class="btn-custom btn-reverse"
+                  style="text-decoration: none"
+                >
+                  <i class="ri-arrow-go-back-line"></i> Solicitar Devolución
+                </a>
+                <a
+                  href="wallet.html"
+                  class="btn-custom btn-primary"
+                  style="text-decoration: none"
+                >
+                  <i class="ri-shopping-bag-3-line"></i> Seguir Comprando
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const pedido = JSON.parse(localStorage.getItem("pedidoVerdeVida"));
+        if (!pedido) {
+          window.location.href = "wallet.html";
+          return;
+        }
+
+        // Carga de datos base
+        document.getElementById("tracking-id").innerText = pedido.id;
+        document.getElementById("span-cliente").innerText = pedido.cliente;
+        document.getElementById("estimated-date").innerText =
+          `En ${pedido.dias} días hábiles`;
+
+        const listaUl = document.getElementById("lista-productos-resumen");
+        pedido.productos.forEach((prod) => {
+          const li = document.createElement("li");
+          li.style.marginBottom = "8px";
+          li.innerHTML = `<i class="ri-checkbox-circle-line" style="color:var(--first-color)"></i> ${prod}`;
+          listaUl.appendChild(li);
+        });
+
+        document.getElementById("pay-subtotal").innerText =
+          `$${pedido.subtotal}`;
+        document.getElementById("pay-envio").innerText =
+          pedido.envio == "0.00" ? "¡GRATIS!" : `$${pedido.envio}`;
+        document.getElementById("pay-iva").innerText = `$${pedido.iva}`;
+        document.getElementById("pay-total").innerText = `$${pedido.total}`;
+        document.getElementById("puntos-ganados-orden").innerText =
+          pedido.puntosGanados;
+
+        if (parseFloat(pedido.descuento) > 0) {
+          document.getElementById("fila-puntos-usados").style.display = "flex";
+          document.getElementById("pay-points-discount").innerText =
+            `-$${pedido.descuento}`;
+        }
+
+        // ==========================================
+        // LÓGICA DE MAPA REAL (ESTÁTICO PARA EL USUARIO)
+        // ==========================================
+        let mapa, markerUsuario, markerRepartidor;
+
+        function inicializarMapa(lat, lng) {
+          // MODIFICADO: Se agregaron los parámetros para bloquear el mapa
+          mapa = L.map("real-map", {
+            zoomControl: false, // Oculta botones +/-
+            dragging: false, // Evita mover con el mouse/dedo
+            scrollWheelZoom: false, // Evita zoom con la rueda del ratón
+            doubleClickZoom: false, // Evita zoom al hacer doble clic
+            boxZoom: false, // Evita zoom con selección
+            touchZoom: false, // Evita zoom con pellizco en móviles
+            keyboard: false, // Evita moverse con las flechas
+          }).setView([lat, lng], 14);
+
+          L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+            attribution: "© OpenStreetMap",
+            maxZoom: 19,
+          }).addTo(mapa);
+
+          // Marcador del Usuario (Color Verde)
+          const iconVerde = L.icon({
+            iconUrl:
+              "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-green.png",
+            shadowUrl:
+              "https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png",
+            iconSize: [25, 41],
+            iconAnchor: [12, 41],
+            popupAnchor: [1, -34],
+            shadowSize: [41, 41],
+          });
+
+          markerUsuario = L.marker([lat, lng], { icon: iconVerde })
+            .addTo(mapa)
+            .bindPopup("<b>Tu ubicación de entrega</b>")
+            .openPopup();
+        }
+
+        // Solicitar permisos de ubicación
+        if ("geolocation" in navigator) {
+          navigator.geolocation.getCurrentPosition(
+            (pos) => {
+              inicializarMapa(pos.coords.latitude, pos.coords.longitude);
+            },
+            (error) => {
+              console.warn(
+                "Ubicación denegada o error. Usando coordenadas por defecto.",
+              );
+              inicializarMapa(19.4326, -99.1332); // Fallback: Centro CDMX
+            },
+          );
+        } else {
+          inicializarMapa(19.4326, -99.1332); // Fallback
+        }
+
+        // ==========================================
+        // LÓGICA DE SIMULACIÓN UI MEJORADA
+        // ==========================================
+        let estadoActual = 0;
+        const heroStatus = document.getElementById("hero-status");
+        const heroBanner = document.getElementById("hero-banner");
+        const driverCard = document.getElementById("driver-card");
+
+        const estados = [
+          {
+            p: 1,
+            t: "Pago Confirmado",
+            d: "Tu pago ha sido procesado con éxito.",
+            color: "#3498db",
+          },
+          {
+            p: 2,
+            t: "En Preparación",
+            d: "Estamos empacando cuidadosamente tus plantas.",
+            color: "#f39c12",
+          },
+          {
+            p: 3,
+            t: "En Camino",
+            d: "Carlos ha recogido tu paquete y va en camino.",
+            color: "#e67e22",
+            showDriver: true,
+          },
+          {
+            p: 4,
+            t: "Entregado",
+            d: "¡Pedido entregado! Disfruta tu naturaleza.",
+            color: "#2ecc71",
+            endDriver: true,
+          },
+        ];
+
+        function actualizarUI() {
+          if (estadoActual >= estados.length) {
+            document.getElementById("post-delivery-actions").style.display =
+              "block";
+            document.getElementById("btn-devolucion-wa").href =
+              `https://wa.me/522414073434?text=Hola VerdeVida, necesito soporte para el pedido ${pedido.id}`;
+            clearInterval(intervalo);
+            return;
+          }
+
+          const s = estados[estadoActual];
+
+          document.getElementById("progress-bar").style.width =
+            ((s.p - 1) / 3) * 100 + "%";
+          document.getElementById(`step-${s.p}`).classList.add("active");
+          if (estadoActual > 0)
+            document
+              .getElementById(`step-${estadoActual}`)
+              .classList.add("completed");
+
+          heroStatus.innerText = s.t;
+          heroStatus.style.backgroundColor = s.color;
+          if (s.color === "#2ecc71")
+            heroBanner.style.backgroundColor = "#e8f8f5";
+
+          // Interacción con Repartidor en Mapa
+          if (s.showDriver) {
+            driverCard.style.display = "flex";
+            if (mapa && markerUsuario) {
+              // Simular ubicación del repartidor un poco alejada
+              const repLat = markerUsuario.getLatLng().lat + 0.006;
+              const repLng = markerUsuario.getLatLng().lng - 0.005;
+
+              const iconRepartidor = L.icon({
+                iconUrl:
+                  "https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-red.png",
+                shadowUrl:
+                  "https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png",
+                iconSize: [25, 41],
+                iconAnchor: [12, 41],
+                popupAnchor: [1, -34],
+                shadowSize: [41, 41],
+              });
+
+              markerRepartidor = L.marker([repLat, repLng], {
+                icon: iconRepartidor,
+              })
+                .addTo(mapa)
+                .bindPopup("<b>Carlos M.</b><br>Repartidor en camino");
+
+              // Ajustar vista para que se vean ambos
+              const group = new L.featureGroup([
+                markerUsuario,
+                markerRepartidor,
+              ]);
+              mapa.fitBounds(group.getBounds().pad(0.2));
+            }
+          }
+
+          if (s.endDriver && markerRepartidor) {
+            // Simular que llegó moviéndolo a la ubicación del usuario
+            markerRepartidor.setLatLng(markerUsuario.getLatLng());
+            markerRepartidor
+              .bindPopup("<b>¡Paquete Entregado!</b>")
+              .openPopup();
+          }
+
+          const item = document.createElement("div");
+          item.classList.add("history-item");
+          item.innerHTML = `<div class="history-date">Hoy, ${new Date().toLocaleTimeString()}</div><div class="history-title">${s.t}</div><div class="history-desc">${s.d}</div>`;
+          document.getElementById("history-feed").prepend(item);
+
+          estadoActual++;
+        }
+
+        actualizarUI();
+        const intervalo = setInterval(actualizarUI, 4000);
+
+        const stars = document.querySelectorAll(".star-btn");
+        stars.forEach((star) => {
+          star.addEventListener("click", function () {
+            const val = this.getAttribute("data-value");
+            stars.forEach((s) => {
+              if (s.getAttribute("data-value") <= val) {
+                s.classList.replace("ri-star-line", "ri-star-fill");
+                s.style.color = "#f1c40f";
+              } else {
+                s.classList.replace("ri-star-fill", "ri-star-line");
+                s.style.color = "#ccc";
+              }
+            });
+          });
+        });
+      });
+    </script>
+  </body>
+</html>

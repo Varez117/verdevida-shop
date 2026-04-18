@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.1/css/all.min.css"
+      integrity="sha512-MV7K8+y+gLIBoVD59lQIYicR65iaqukzvf/nwasF0nqhPay5w/9lJmVM2hMDcnK1OnMGCdVK+iQrJ7lzPJQd1w=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="estilo.css" />
+    <link rel="shortcut icon" href="favicon.png" type="image/x-icon" />
+
+    <title>VerdeVida - Tienda Oficial</title>
+
+    <style>
+      .auth-form { display: flex; flex-direction: column; gap: 15px; }
+      .auth-form input { width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; outline: none; }
+      .auth-form input:focus { border-color: var(--first-color); }
+      .btn-google { background-color: #fff; color: #333; border: 1px solid #ccc; padding: 10px; border-radius: 6px; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 10px; font-weight: bold; transition: 0.3s; width: 100%; margin-top: 15px; }
+      .btn-google:hover { background-color: #f5f5f5; }
+      .hidden { display: none !important; }
+      
+      .modal-close-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        font-size: 1.5rem;
+        color: #aaa;
+        cursor: pointer;
+        transition: 0.3s;
+        z-index: 10;
+      }
+      .modal-close-btn:hover {
+        color: #333;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header" id="header">
+      <nav class="nav container">
+        <a href="../index.html" class="nav__logo">
+          <i class="ri-leaf-line nav__logo-icon"></i> VerdeVida
+        </a>
+
+        <div class="nav__menu" id="nav-menu">
+          <ul class="nav__list">
+            <li class="nav__item">
+              <a href="../index.html#home" class="nav__link">Inicio</a>
+            </li>
+            <li class="nav__item">
+              <a href="../index.html#about" class="nav__link">Nosotros</a>
+            </li>
+            <li class="nav__item">
+              <a href="../index.html#products" class="nav__link">Productos</a>
+            </li>
+            <li class="nav__item">
+              <a href="#" class="nav__link active-link">Tienda</a>
+            </li>
+            <li class="nav__item">
+              <a href="../index.html#contact" class="nav__link">Contáctanos</a>
+            </li>
+          </ul>
+          <div class="nav__close" id="nav-close">
+            <i class="ri-close-line"></i>
+          </div>
+        </div>
+
+        <div class="nav__btns">
+          <div class="puntos-header" title="Tus VerdePoints acumulados">
+            <i class="ri-copper-coin-line"></i>
+            <span id="puntos-totales-header">0</span>
+          </div>
+
+          <i
+            class="ri-user-3-line change-theme"
+            onclick="abrirModalPerfil()"
+            style="cursor: pointer"
+          ></i>
+
+          <div
+            id="cart-icon"
+            style="
+              position: relative;
+              cursor: pointer;
+              display: flex;
+              align-items: center;
+            "
+          >
+            <i class="ri-shopping-cart-line change-theme"></i>
+            <span class="cart-badge" id="cart-badge" style="display: none"
+              >0</span
+            >
+          </div>
+
+          <div class="nav__toggle" id="nav-toggle">
+            <i class="ri-menu-line"></i>
+          </div>
+        </div>
+
+        <div class="modal-overlay" id="modal-perfil">
+          <div class="modal-content" style="max-width: 400px; position: relative;">
+            
+            <i class="ri-close-line modal-close-btn" onclick="cerrarModalPerfil()" title="Cerrar"></i>
+
+            <div id="auth-section">
+              <h3 style="text-align: center; margin-bottom: 20px;">Acceso a Clientes</h3>
+              
+              <p style="text-align: center; font-size: 0.9rem; color: #666; margin-bottom: 20px;">
+                Inicia sesión rápidamente para acumular VerdePoints y guardar tus datos de envío.
+              </p>
+
+              <button class="btn-google" onclick="handleGoogleLogin()">
+                <i class="fa-brands fa-google" style="color: #4285F4; font-size: 1.2rem;"></i>
+                Continuar con Google
+              </button>
+            </div>
+
+            <div id="profile-section" class="hidden">
+              <h3 style="text-align: center; margin-bottom: 15px;">Mi Perfil</h3>
+              <div style="text-align: center; margin-bottom: 20px;">
+                <img id="user-avatar" src="" alt="Avatar" style="width: 80px; border-radius: 50%; display: none; margin: 0 auto 10px;">
+                <h4 id="user-display-name">Usuario</h4>
+                <p id="user-display-email" style="font-size: 0.85rem; color: #666;"></p>
+              </div>
+
+              <form id="perfil-form" onsubmit="guardarDatosEnvio(event)" class="auth-form">
+                <label style="font-size: 0.9rem;">Dirección de Envío Principal</label>
+                <input type="text" id="perf-direccion" required placeholder="Calle, número, colonia..." />
+                <button type="submit" class="button" style="width: 100%">Guardar Dirección</button>
+              </form>
+              
+              <button type="button" onclick="handleLogout()" style="width: 100%; margin-top: 15px; background: #ffebee; color: #c62828; border: none; padding: 10px; border-radius: 6px; cursor: pointer; font-weight: bold;">
+                Cerrar Sesión
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-overlay" id="modal-confirmacion">
+          <div class="modal-content" style="max-width: 450px">
+            <h3 style="display: flex; align-items: center; gap: 10px">
+              <i
+                class="ri-checkbox-circle-fill"
+                style="color: var(--first-color)"
+              ></i>
+              Confirmar Pedido
+            </h3>
+            <p style="font-size: 0.85rem; margin-bottom: 20px">
+              Revisa los detalles de tu compra antes de finalizar.
+            </p>
+
+            <div
+              id="resumen-compra-detalles"
+              style="
+                background: var(--first-color-lighten);
+                padding: 15px;
+                border-radius: 8px;
+                margin-bottom: 20px;
+              "
+            >
+              <div class="conf-fila">
+                <span>Subtotal:</span> <strong id="conf-subtotal"></strong>
+              </div>
+              <div class="conf-fila">
+                <span>Envío:</span> <strong id="conf-envio"></strong>
+              </div>
+              <div class="conf-fila">
+                <span>IVA (16%):</span> <strong id="conf-iva"></strong>
+              </div>
+              <div
+                class="conf-fila"
+                id="conf-fila-desc"
+                style="display: none; color: #e74c3c"
+              >
+                <span>Descuento:</span> <strong id="conf-descuento"></strong>
+              </div>
+              <div
+                class="conf-fila"
+                style="
+                  border-top: 1px solid #ccc;
+                  margin-top: 10px;
+                  padding-top: 10px;
+                  font-size: 1.1rem;
+                  color: var(--first-color);
+                "
+              >
+                <span>Total a Pagar:</span> <strong id="conf-total"></strong>
+              </div>
+            </div>
+
+            <div
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px"
+            >
+              <button
+                class="btn-custom btn-reverse"
+                onclick="
+                  document.getElementById('modal-confirmacion').style.display =
+                    'none'
+                "
+              >
+                Cancelar
+              </button>
+              <button
+                class="btn-custom btn-primary"
+                onclick="confirmarPedidoFinal()"
+              >
+                Confirmar
+              </button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="main">
+      <section class="home" id="home">
+        <div class="home__container container grid">
+          <div class="home__img-wrapper">
+            <img src="img/home.png" alt="VerdeVida Inicio" class="home__img" />
+            <button
+              class="oferta-contador"
+              onclick="
+                agregarAlCarritoClicked(
+                  'Planta Flash',
+                  90.0,
+                  'promo-planta',
+                  500,
+                  2,
+                  10,
+                )
+              "
+            >
+              <span class="oferta-titulo">¡Planta por $90!</span>
+              <div id="contador-minutos">10:00</div>
+              <span class="oferta-click"
+                ><i class="ri-shopping-cart-2-line"></i> Click para
+                agregar</span
+              >
+            </button>
+          </div>
+
+          <div class="home__data">
+            <h1 class="home__title">
+              Catálogo <br />
+              Artesanal.
+            </h1>
+            <p class="home__description">
+              Ahorra en tu compra usando tus
+              <strong>VerdePoints</strong> acumulados.
+            </p>
+            <a href="#products" class="button button--flex">
+              Ver Productos
+              <i class="ri-arrow-right-down-line button__icon"></i>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="contenedor" id="products">
+        <div class="filtros-container">
+          <button
+            class="filtro-btn active-filtro"
+            onclick="filtrarProductos('all')"
+          >
+            Todos
+          </button>
+          <button class="filtro-btn" onclick="filtrarProductos('Jabones')">
+            Jabones
+          </button>
+          <button class="filtro-btn" onclick="filtrarProductos('Aceites')">
+            Aceites
+          </button>
+          <button class="filtro-btn" onclick="filtrarProductos('Cremas')">
+            Cremas
+          </button>
+          <button class="filtro-btn" onclick="filtrarProductos('Cabello')">
+            Cabello
+          </button>
+          <button class="filtro-btn" onclick="filtrarProductos('Kits')">
+            Kits
+          </button>
+        </div>
+
+        <div class="contenedor-items" id="contenedor-productos"></div>
+
+        <div class="carrito" id="carrito">
+          <div class="header-carrito">
+            <h2>Tu Carrito</h2>
+            <i
+              class="ri-close-line"
+              id="close-cart"
+              style="
+                font-size: 1.5rem;
+                cursor: pointer;
+                color: white;
+                position: absolute;
+                right: 20px;
+                top: 20px;
+              "
+            ></i>
+          </div>
+
+          <div class="carrito-items-wrapper">
+            <div class="carrito-items"></div>
+          </div>
+
+          <div class="carrito-total">
+            <div
+              id="seccion-canje"
+              style="
+                display: none;
+                background: #f0fdf4;
+                border: 1px dashed #2ecc71;
+                padding: 10px;
+                border-radius: 8px;
+                margin-bottom: 15px;
+              "
+            >
+              <div
+                style="
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  margin-bottom: 5px;
+                "
+              >
+                <span style="font-size: 0.8rem; font-weight: 600"
+                  >¿Usar tus VerdePoints?</span
+                >
+                <input
+                  type="checkbox"
+                  id="usar-puntos-checkbox"
+                  onchange="actualizarTotalCarrito()"
+                />
+              </div>
+              <p style="font-size: 0.7rem; color: #666; margin: 0">
+                Tienes <strong id="puntos-disponibles-txt">0</strong> puntos
+                disponibles para un descuento.
+              </p>
+            </div>
+
+            <div
+              class="fila"
+              style="
+                font-size: 0.85rem;
+                color: var(--first-color);
+                margin-bottom: 10px;
+              "
+            >
+              <span
+                >Ganarás:
+                <strong id="puntos-carrito-ganar">0</strong> VerdePoints</span
+              >
+            </div>
+
+            <div class="fila" style="font-size: 0.95rem; margin-bottom: 5px">
+              <span>Subtotal</span>
+              <span class="carrito-precio-subtotal">$0.00</span>
+            </div>
+            <div
+              class="fila"
+              style="
+                font-size: 0.9rem;
+                color: var(--text-color-light);
+                margin-bottom: 5px;
+              "
+            >
+              <span
+                >Envío
+                <small>(<span id="peso-total-display">0</span>g)</small></span
+              >
+              <span class="carrito-precio-envio">$0.00</span>
+            </div>
+
+            <div
+              id="fila-descuento-puntos"
+              class="fila"
+              style="
+                display: none;
+                font-size: 0.9rem;
+                color: #e74c3c;
+                margin-bottom: 15px;
+              "
+            >
+              <span>Descuento VerdePoints</span>
+              <span id="carrito-descuento-puntos">-$0.00</span>
+            </div>
+
+            <div
+              class="fila"
+              style="
+                border-top: 1px solid #ddd;
+                padding-top: 10px;
+                font-size: 1.3rem;
+              "
+            >
+              <strong>Total</strong>
+              <span class="carrito-precio-total">$0.00</span>
+            </div>
+
+            <button class="btn-pagar">
+              Pagar <i class="fa-solid fa-bag-shopping"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer section">
+      <p class="footer__copy">&#169; Varez - VerdeVida. Hecho en México.</p>
+    </footer>
+
+    <script type="module" src="app.js" async></script>
+  </body>
+</html>
