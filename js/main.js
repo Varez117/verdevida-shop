@@ -111,3 +111,21 @@ if (themeButton) {
         localStorage.setItem('selected-icon', getCurrentIcon())
     })
 }
+
+/*=============== ANIMACIONES AL HACER SCROLL (ScrollReveal) ===============*/
+// Si la librería no carga (sin internet o bloqueada), la página funciona igual sin animaciones.
+if (window.ScrollReveal) {
+    const sr = ScrollReveal({
+        origin: 'top',
+        distance: '30px',
+        duration: 1800,
+        delay: 50,
+    })
+
+    sr.reveal(`.home__data`)
+    sr.reveal(`.home__img`, {delay: 100})
+    sr.reveal(`.home__social`, {delay: 800})
+    sr.reveal(`.about__img, .contact__box`, {origin: 'left'})
+    sr.reveal(`.about__data, .contact form`, {origin: 'right'})
+    sr.reveal(`.steps__card, .product__card, .questions__group, .footer`, {interval: 100})
+}
