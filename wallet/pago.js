@@ -2,7 +2,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ----------------------------------------------------
   // INICIALIZACIÓN Y DATOS DEL PEDIDO
   // ----------------------------------------------------
-  const pedido = JSON.parse(localStorage.getItem("pedidoVerdeVida"));
+  const pedido = JSON.parse(localStorage.getItem("pedidoNoova"));
   if (!pedido) {
     window.location.href = "wallet.html";
     return;
@@ -65,7 +65,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const btnBackToSaved = document.getElementById("btn-back-to-saved");
 
   function verificarTarjetaGuardada() {
-    const token = localStorage.getItem("VerdeVida_SavedCardToken");
+    const token = localStorage.getItem("Noova_SavedCardToken");
     if (token) {
       const cardData = JSON.parse(token);
 
@@ -402,7 +402,7 @@ document.addEventListener("DOMContentLoaded", () => {
         fechaGuardado: new Date().toISOString(),
       };
       localStorage.setItem(
-        "VerdeVida_SavedCardToken",
+        "Noova_SavedCardToken",
         JSON.stringify(savedCardToken),
       );
     }
@@ -425,4 +425,3 @@ document.addEventListener("DOMContentLoaded", () => {
     }, 2000);
   });
 });
-x  

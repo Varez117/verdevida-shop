@@ -39,7 +39,7 @@ const puntosHeader = document.getElementById("puntos-totales-header");
 
 let todosLosProductos = [];
 let totalPuntosUsuario =
-  parseInt(localStorage.getItem("totalPuntosVerdeVida")) || 0;
+  parseInt(localStorage.getItem("totalPuntosNoova")) || 0;
 let pedidoTemporal = null;
 let currentUser = null;
 
@@ -105,7 +105,7 @@ function ready() {
         ? user.displayName.split(" ")[0]
         : "Cliente";
       document.getElementById("user-display-name").innerText =
-        user.displayName || "Cliente VerdeVida";
+        user.displayName || "Cliente Noova";
       document.getElementById("user-display-email").innerText = user.email;
 
       if (user.photoURL) {
@@ -130,7 +130,7 @@ function ready() {
       document.getElementById("user-avatar").style.display = "none";
 
       totalPuntosUsuario = 0;
-      localStorage.removeItem("totalPuntosVerdeVida");
+      localStorage.removeItem("totalPuntosNoova");
 
       actualizarUIHeader();
       window.actualizarTotalCarrito();
@@ -159,7 +159,7 @@ async function sincronizarDatosUsuario(user) {
         direccion: "",
       });
     }
-    localStorage.setItem("totalPuntosVerdeVida", totalPuntosUsuario);
+    localStorage.setItem("totalPuntosNoova", totalPuntosUsuario);
     actualizarUIHeader();
     window.actualizarTotalCarrito();
   } catch (error) {
@@ -215,7 +215,7 @@ window.handleGoogleLogin = async function () {
 window.handleLogout = async function () {
   try {
     await signOut(auth);
-    localStorage.removeItem("totalPuntosVerdeVida");
+    localStorage.removeItem("totalPuntosNoova");
     localStorage.removeItem("carritoBackup");
     window.location.reload();
   } catch (error) {
@@ -333,8 +333,8 @@ function renderizarProductos(listaProductos) {
                 </div>
                 <div class="card-back" onclick="voltearTarjeta('${prod.id}')">
                     <h3>${prod.nombre}</h3>
-                    <p>${prod.descripcion || "Producto artesanal de VerdeVida."}</p>
-                    <div style="margin-top:10px; font-size:0.75rem; color:var(--first-color);"><strong>+${prod.puntos} VerdePoints</strong></div>
+                    <p>${prod.descripcion || "Producto artesanal de Noova."}</p>
+                    <div style="margin-top:10px; font-size:0.75rem; color:var(--first-color);"><strong>+${prod.puntos} NoovaPoints</strong></div>
                     <span class="volver-txt"><i class="ri-arrow-go-back-line"></i> Volver</span>
                 </div>
             </div>`;
@@ -507,12 +507,13 @@ function pagarClicked() {
       : 0;
 
   pedidoTemporal = {
-    id: "VERDE-" + Math.floor(Math.random() * 10000) + "-MX",
+    id: "NOOVA-" + Math.floor(Math.random() * 10000) + "-MX",
     uid: currentUser.uid,
     subtotal: subtotal.toFixed(2),
     envio: envio.toFixed(2),
     total: (subtotal + envio - desc).toFixed(2),
     puntosGanados: puntosG,
+    descuento: desc.toFixed(2),
     puntosUsados: Math.floor(desc * 10),
     productos: nombres,
     cliente: currentUser.displayName || currentUser.email,
@@ -538,8 +539,8 @@ window.confirmarPedidoFinal = async function () {
     totalPuntosUsuario -
     pedidoTemporal.puntosUsados +
     pedidoTemporal.puntosGanados;
-  localStorage.setItem("totalPuntosVerdeVida", totalPuntosUsuario);
-  localStorage.setItem("pedidoVerdeVida", JSON.stringify(pedidoTemporal));
+  localStorage.setItem("totalPuntosNoova", totalPuntosUsuario);
+  localStorage.setItem("pedidoNoova", JSON.stringify(pedidoTemporal));
   if (currentUser) {
     await setDoc(
       doc(db, "usuarios", currentUser.uid),
@@ -564,8 +565,8 @@ function iniciarContador() {
   const display = document.getElementById("contador-minutos");
   if (!display) return;
   let end =
-    sessionStorage.getItem("ofertaVerdeVidaEndTime") || Date.now() + 600000;
-  sessionStorage.setItem("ofertaVerdeVidaEndTime", end);
+    sessionStorage.getItem("ofertaNoovaEndTime") || Date.now() + 600000;
+  sessionStorage.setItem("ofertaNoovaEndTime", end);
   setInterval(() => {
     let t = Math.max(0, Math.floor((end - Date.now()) / 1000));
     display.textContent = `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;

@@ -19,7 +19,7 @@ gris_texto = HexColor("#333333")
 # CONFIGURACIÓN DEL PDF
 # ==============================
 
-archivo_pdf = "Guia_Bienestar_VerdeVida.pdf"
+archivo_pdf = "Guia_Bienestar_Noova.pdf"
 
 styles = getSampleStyleSheet()
 
@@ -82,7 +82,7 @@ contenido.append(Paragraph(
 ))
 
 contenido.append(Paragraph(
-    "Bienestar Natural inspirado en la filosofía VerdeVida",
+    "Bienestar Natural inspirado en la filosofía Noova",
     subtitulo_portada
 ))
 

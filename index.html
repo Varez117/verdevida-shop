@@ -4,19 +4,19 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
+        <link rel="icon" href="img/favicon.png" type="image/png">
 
         <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
 
         <link rel="stylesheet" href="css/styles.css">
 
-        <title>VerdeVida - Cuidado Personal</title>
+        <title>Noova - Cuidado Personal</title>
     </head>
     <body>
         <header class="header" id="header">
             <nav class="nav container">
-                <a href="#" class="nav__logo">
-                    <i class="ri-leaf-line nav__logo-icon"></i>VerdeVida 
+                <a href="#home" class="nav__logo">
+                    <i class="ri-leaf-line nav__logo-icon"></i>Noova 
                 </a>
 
                 <div class="nav__menu" id="nav-menu">
@@ -129,7 +129,7 @@
                                 ¡Variedad de kits de regalo y spa en casa!
                             </p>
                         </div>
-                        <a href="wallet/index.html" class="button--link button--flex">
+                        <a href="wallet/wallet.html" class="button--link button--flex">
                             Comprar ahora <i class="ri-arrow-right-down-line button__icon"></i>
                         </a>
                     </div>
@@ -193,9 +193,9 @@
                         <img src="img/product1.png" alt="Jabón" class="product__img">
 
                         <h3 class="product__title">Jabón de Lavanda</h3>
-                        <span class="product__price">$19.99</span>
+                        <span class="product__price">$80.00 MXN</span>
 
-                        <a href="wallet/index.html"><button class="button--flex product__button">
+                        <a href="wallet/wallet.html"><button class="button--flex product__button">
                             <i class="ri-shopping-bag-line"></i>
                         </button>
                         </a>
@@ -207,9 +207,9 @@
                         <img src="img/product2.png" alt="Crema" class="product__img">
 
                         <h3 class="product__title">Crema Facial Hidratante</h3>
-                        <span class="product__price">$11.99</span>
+                        <span class="product__price">$210.00 MXN</span>
 
-                        <a href="wallet/index.html"><button class="button--flex product__button">
+                        <a href="wallet/wallet.html"><button class="button--flex product__button">
                             <i class="ri-shopping-bag-line"></i>
                         </button>
                         </a>
@@ -221,9 +221,9 @@
                         <img src="img/product3.png" alt="Aceite" class="product__img">
 
                         <h3 class="product__title">Aceite de Romero</h3>
-                        <span class="product__price">$7.99</span>
+                        <span class="product__price">$90.00 MXN</span>
 
-                        <a href="wallet/index.html"><button class="button--flex product__button">
+                        <a href="wallet/wallet.html"><button class="button--flex product__button">
                             <i class="ri-shopping-bag-line"></i>
                         </button>
                         </a>
@@ -235,9 +235,9 @@
                         <img src="img/product4.png" alt="Shampoo" class="product__img">
 
                         <h3 class="product__title">Shampoo Sólido</h3>
-                        <span class="product__price">$5.99</span>
+                        <span class="product__price">$140.00 MXN</span>
 
-                        <a href="wallet/index.html"><button class="button--flex product__button">
+                        <a href="wallet/wallet.html"><button class="button--flex product__button">
                             <i class="ri-shopping-bag-line"></i>
                         </button>
                         </a>
@@ -249,9 +249,9 @@
                         <img src="img/product5.png" alt="Bálsamo" class="product__img">
 
                         <h3 class="product__title">Bálsamo Labial</h3>
-                        <span class="product__price">$10.99</span>
+                        <span class="product__price">$65.00 MXN</span>
 
-                        <a href="wallet/index.html"><button class="button--flex product__button">
+                        <a href="wallet/wallet.html"><button class="button--flex product__button">
                             <i class="ri-shopping-bag-line"></i>
                         </button>
                         </a>
@@ -263,9 +263,9 @@
                         <img src="img/product6.png" alt="Exfoliante" class="product__img">
 
                         <h3 class="product__title">Exfoliante de Café</h3>
-                        <span class="product__price">$8.99</span>
+                        <span class="product__price">$110.00 MXN</span>
 
-                        <a href="wallet/index.html"><button class="button--flex product__button">
+                        <a href="wallet/wallet.html"><button class="button--flex product__button">
                             <i class="ri-shopping-bag-line"></i>
                         </button>
                         </a>
@@ -396,27 +396,27 @@
                                 <h3 class="contact__subtitle">Escríbenos un correo</h3>
                                 <span class="contact__description nocopy">
                                     <i class="ri-mail-line contact__icon"></i>
-                                    verdevidashop1@gmail.com
+                                    noovaromui@gmail.com
                                 </span>
                             </div>
                         </div>
                     </div>
 
-                    <form action="https://formsubmit.co/noovaromui@gmail.com" method="POST" />
+                    <form action="https://formsubmit.co/noovaromui@gmail.com" method="POST">
                         <div class="contact__inputs">
                             <div class="contact__content">
-                                <input type="email" placeholder=" " class="contact__input">
-                                <label for="" class="contact__label">Email</label>
+                                <input type="email" id="contact-email" name="email" placeholder=" " class="contact__input" required>
+                                <label for="contact-email" class="contact__label">Email</label>
                             </div>
 
                             <div class="contact__content">
-                                <input type="text" placeholder=" " class="contact__input">
-                                <label for="" class="contact__label">Asunto</label>
+                                <input type="text" id="contact-subject" name="_subject" placeholder=" " class="contact__input" required>
+                                <label for="contact-subject" class="contact__label">Asunto</label>
                             </div>
 
                             <div class="contact__content contact__area">
-                                <textarea name="message" placeholder=" " class="contact__input"></textarea>                              
-                                <label for="" class="contact__label">Mensaje</label>
+                                <textarea id="contact-message" name="message" placeholder=" " class="contact__input" required></textarea>
+                                <label for="contact-message" class="contact__label">Mensaje</label>
                             </div>
                         </div>
 
@@ -431,7 +431,7 @@
 
         <footer class="footer section">
             <div class="footer__container container grid">
-                <div divclass="footer__content">
+                <div class="footer__content">
                     <a href="#" class="footer__logo">
                         <i class="ri-leaf-line footer__logo-icon"></i> Noova
                     </a>
@@ -439,7 +439,7 @@
                     Suscríbete a nuestro canal <br> para recibir novedades
                     </h3>
                         <div class="footer__subscribe">
-                            <a href="https://chat.whatsapp.com/JwvKRMuzJokHjRexiwhoQW?mode=r_c" class="button button--flex footer__button">
+                            <a href="https://chat.whatsapp.com/JwvKRMuzJokHjRexiwhoQW?mode=r_c" target="_blank" rel="noopener" class="button button--flex footer__button">
                                 Suscribir
                                 <i class="ri-arrow-right-up-line button__icon"></i>
                             </a>
@@ -463,12 +463,11 @@
                         <li class="footer__information">+52 241 407 3434</li>
                         
                         <div class="footer__social">
-                            <a href="https://www.facebook.com/share/1AizpsMg5K/?mibextid=wwXIfr" class="footer__social-link">
+                            <a href="https://www.facebook.com/share/1AizpsMg5K/?mibextid=wwXIfr" target="_blank" rel="noopener" class="footer__social-link">
                                 <i class="ri-facebook-fill"></i>
                             </a>
-                            <a href="https://www.instagram.com/verde.vidaoficial?igsh=cDhvNTZzeTVsMjFr" class="footer__social-link">
+                            <a href="https://www.instagram.com/verde.vidaoficial?igsh=cDhvNTZzeTVsMjFr" target="_blank" rel="noopener" class="footer__social-link">
                                 <i class="ri-instagram-line"></i>
-                            </a>
                             </a>
                         </div>
                     </ul>
@@ -480,14 +479,13 @@
                     </h3>
 
                     <div class="footer__cards">
-                        <img src="img/card1.png" alt="" class="footer__card">
+                        <img src="img/card1.png" alt="Tarjeta" class="footer__card">
                         <img src="img/card2.png" alt="" class="footer__card">
                         <img src="img/card3.png" alt="" class="footer__card">
                         <img src="img/card4.png" alt="" class="footer__card">
                     </div>
                 </div>
             </div>
-        </div>
             <p class="footer__copy">&#169; Varez - Derechos reservados</p>
         </footer>
         
@@ -505,6 +503,10 @@
             setInterval(changeImage, 3000); // Cambia cada 3 segundos
 
         </script>
+        <a href="#" class="scrollup" id="scroll-up" aria-label="Volver arriba">
+            <i class="ri-arrow-up-fill scrollup__icon"></i>
+        </a>
+
         <script src="js/main.js"></script>
         <script src="//code.tidio.co/zodmx7lmzykreez9l8rnsu7l6i6jdgrt.js" async></script>
     </body>

@@ -18,9 +18,9 @@
     />
 
     <link rel="stylesheet" href="estilo.css" />
-    <link rel="shortcut icon" href="favicon.png" type="image/x-icon" />
+    <link rel="icon" href="../img/favicon.png" type="image/png" />
 
-    <title>VerdeVida - Tienda Oficial</title>
+    <title>Noova - Tienda Oficial</title>
 
     <style>
       .auth-form { display: flex; flex-direction: column; gap: 15px; }
@@ -49,7 +49,7 @@
     <header class="header" id="header">
       <nav class="nav container">
         <a href="../index.html" class="nav__logo">
-          <i class="ri-leaf-line nav__logo-icon"></i> VerdeVida
+          <i class="ri-leaf-line nav__logo-icon"></i> Noova
         </a>
 
         <div class="nav__menu" id="nav-menu">
@@ -76,7 +76,7 @@
         </div>
 
         <div class="nav__btns">
-          <div class="puntos-header" title="Tus VerdePoints acumulados">
+          <div class="puntos-header" title="Tus NoovaPoints acumulados">
             <i class="ri-copper-coin-line"></i>
             <span id="puntos-totales-header">0</span>
           </div>
@@ -116,7 +116,7 @@
               <h3 style="text-align: center; margin-bottom: 20px;">Acceso a Clientes</h3>
               
               <p style="text-align: center; font-size: 0.9rem; color: #666; margin-bottom: 20px;">
-                Inicia sesión rápidamente para acumular VerdePoints y guardar tus datos de envío.
+                Inicia sesión rápidamente para acumular NoovaPoints y guardar tus datos de envío.
               </p>
 
               <button class="btn-google" onclick="handleGoogleLogin()">
@@ -175,7 +175,7 @@
                 <span>Envío:</span> <strong id="conf-envio"></strong>
               </div>
               <div class="conf-fila">
-                <span>IVA (16%):</span> <strong id="conf-iva"></strong>
+                <span>IVA (16%):</span> <strong id="conf-iva">Incluido</strong>
               </div>
               <div
                 class="conf-fila"
@@ -226,7 +226,7 @@
       <section class="home" id="home">
         <div class="home__container container grid">
           <div class="home__img-wrapper">
-            <img src="img/home.png" alt="VerdeVida Inicio" class="home__img" />
+            <img src="img/home.png" alt="Noova Inicio" class="home__img" />
             <button
               class="oferta-contador"
               onclick="
@@ -256,7 +256,7 @@
             </h1>
             <p class="home__description">
               Ahorra en tu compra usando tus
-              <strong>VerdePoints</strong> acumulados.
+              <strong>NoovaPoints</strong> acumulados.
             </p>
             <a href="#products" class="button button--flex">
               Ver Productos
@@ -335,7 +335,7 @@
                 "
               >
                 <span style="font-size: 0.8rem; font-weight: 600"
-                  >¿Usar tus VerdePoints?</span
+                  >¿Usar tus NoovaPoints?</span
                 >
                 <input
                   type="checkbox"
@@ -359,7 +359,7 @@
             >
               <span
                 >Ganarás:
-                <strong id="puntos-carrito-ganar">0</strong> VerdePoints</span
+                <strong id="puntos-carrito-ganar">0</strong> NoovaPoints</span
               >
             </div>
 
@@ -392,7 +392,7 @@
                 margin-bottom: 15px;
               "
             >
-              <span>Descuento VerdePoints</span>
+              <span>Descuento NoovaPoints</span>
               <span id="carrito-descuento-puntos">-$0.00</span>
             </div>
 
@@ -417,7 +417,7 @@
     </main>
 
     <footer class="footer section">
-      <p class="footer__copy">&#169; Varez - VerdeVida. Hecho en México.</p>
+      <p class="footer__copy">&#169; Varez - Noova. Hecho en México.</p>
     </footer>
 
     <script type="module" src="app.js" async></script>
